@@ -46,8 +46,8 @@ do
     
     # 定义中间和最终文件路径
     INPUT_BAM="${run_id}.bam"
-    SORTED_BAM="${run_id}.capra.mapping.sorted.bam" # 中间文件
-    FINAL_BAM="${run_id}.capra.mapping.sorted.MQ30.bam"
+    SORTED_BAM="${run_id}.ARS1.mapping.sorted.bam" # 中间文件
+    FINAL_BAM="${run_id}.ARS1.mapping.sorted.L30MQ30.bam"
 
     # 1. BWA 对齐和 Samtools 排序
     # bwa bam2bam 输出流式 BAM 到 samtools sort
@@ -55,9 +55,9 @@ do
     bwa bam2bam -t "${THREADS}" -g "${REF_FASTA}" "${INPUT_BAM}" - \
     | samtools sort -o "${SORTED_BAM}" -
 
-    # 2. Samtools 过滤 Mapping Quality (MQ >= 30)
+    # 2. Samtools 过滤 Reads Length & Mapping Quality (L >= 30 & MQ >= 30)
     echo "  2/3. Filtering by Mapping Quality (MQ>=30)..."
-    samtools view -h -b -q 30 "${SORTED_BAM}" -o "${FINAL_BAM}"
+    samtools view -h -b -m 30 -q 30 "${SORTED_BAM}" -o "${FINAL_BAM}"
 
     # 3. 生成索引
     echo "  3/3. Generating index for final BAM..."
