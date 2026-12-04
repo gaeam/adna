@@ -15,10 +15,10 @@ do
     echo "步骤1: 正在添加READ GROUP..."
     
     # 定义中间和最终文件路径
-    INPUT_BAM="${run_id}.paired.capra.mapping.sorted.MQ30.bam"
-    RG_BAM="${run_id}.paired.capra.mapping.sorted.MQ30.RG.bam"
-    FINAL_BAM="${run_id}.paired.capra.mapping.sorted.MQ30.RG.uniq.bam"
-    METRICS_FILE="${run_id}.paired.capra.marked.dup.metrics.txt"
+    INPUT_BAM="${run_id}.paired.ARS1.mapping.sorted.L30MQ30.bam"
+    RG_BAM="${run_id}.paired.ARS1.mapping.sorted.L30MQ30.RG.bam"
+    FINAL_BAM="${run_id}.paired.ARS1.mapping.sorted.L30MQ30.RG.uniq.bam"
+    METRICS_FILE="${run_id}.paired.ARS1.marked.dup.metrics.txt"
 
     # 健壮性检查：确保输入文件存在
     if [ ! -f "$INPUT_BAM" ]; then
