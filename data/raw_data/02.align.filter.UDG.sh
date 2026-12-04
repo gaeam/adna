@@ -55,8 +55,8 @@ do
     bwa bam2bam -t "${THREADS}" -g "${REF_FASTA}" "${INPUT_BAM}" - \
     | samtools sort -o "${SORTED_BAM}" -
 
-    # 2. Samtools 过滤 Reads Length & Mapping Quality (L >= 30 & MQ >= 30)
-    echo "  2/3. Filtering by Mapping Quality (MQ>=30)..."
+    # 2. Samtools 过滤 Reads Length & Mapping Quality (L>=30 & MQ>=30)
+    echo "  2/3. Filtering by Reads Length & Mapping Quality (L>=30 & MQ>=30)..."
     samtools view -h -b -m 30 -q 30 "${SORTED_BAM}" -o "${FINAL_BAM}"
 
     # 3. 生成索引
