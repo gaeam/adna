@@ -21,7 +21,7 @@ set -e
 
 # 2. 定义关键路径和参数变量
 THREADS=10
-REF_FASTA="../Refseq/GCF_001704415.2/GCF_001704415.2_ARS1.2_genomic.fna"
+REF_FASTA="/mnt/data3/Genomes/Goat_kexin_260316/bwa-0.5.10"
 INPUT_LIST="./single.PRJEB26011.noUDG.list"
 
 # 3. 检查输入文件列表是否存在
@@ -47,8 +47,8 @@ do
     
     # 定义中间和最终文件路径 (使用变量更清晰)
     INPUT_BAM="./${sample_id}.bam"
-    SORTED_BAM="./${sample_id}.ARS1.2.mapping.sorted.bam" # 中间文件
-    FINAL_BAM="./${sample_id}.ARS1.2.mapping.sorted.MQ30.bam"
+    SORTED_BAM="./${sample_id}.ARS1.mapping.sorted.bam" # 中间文件
+    FINAL_BAM="./${sample_id}.ARS1.mapping.sorted.L30MQ30.bam"
 
     # 1. BWA 对齐和 Samtools 排序
     # bwa bam2bam 输出流式 BAM 到 samtools sort
@@ -57,8 +57,8 @@ do
     | samtools sort -o "${SORTED_BAM}" -
 
     # 2. Samtools 过滤 Mapping Quality (MQ >= 30)
-    echo "  2/3. Filtering by Mapping Quality (MQ>=30)..."
-    samtools view -h -b -q 30 "${SORTED_BAM}" -o "${FINAL_BAM}"
+    echo "  2/3. Filtering by Reads Length & Mapping Quality (L>=30 & MQ>=30)..."
+    samtools view -h -b -m 30 -q 30 "${SORTED_BAM}" -o "${FINAL_BAM}"
 
     # 3. 生成索引
     echo "  3/3. Generating index for final BAM..."
