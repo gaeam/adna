@@ -30,7 +30,7 @@ zcat *.collapsed.truncated.gz *.collapsed.gz | gzip > *.collapsed.all.gz
 
 - 双端测序数据：`trim2bam.pe.fastp.sh`
 
-### 2. 比对到参考基因组 + 排序 + MQ30 过滤（只保留 mapping quality >= 30 的 reads）
+### 2. 比对到参考基因组 + 排序 + L30MQ30 过滤（只保留 length >= 30 bp & mapping quality >= 30 的 reads）
 
 - 经 UDG 处理的古代数据及现代数据：`align_filter_UDG.sh`
 
@@ -78,3 +78,32 @@ pileupCaller: SeqFormatException "Error while parsing: string. Error occurred wh
 ```
 
 但你的文件有 8列（多了 FF 和 89,89 这两列），这很可能是因为用了多个样本或者 samtools mpileup 加了额外参数（比如 -a 或输出了 mapping quality）
+
+### 5. 使用实验室脚本 mask
+
+脚本位置：`/mnt/data3/fan_bai/MaskDamageReads/MaskDamageReads_SSMode.py`
+
+- non-UDG treated DS library data : trans 5 bp both ends
+
+```bash
+python ./MaskDamageReads_SSMode.py -i input.bam -t 5 -m DS -o output.bam
+```
+
+- UDG treated DS library data : trans 2 bp both ends
+
+```bash
+python ./MaskDamageReads_SSMode.py -i input.bam -t 2 -m DS -o output.bam
+```
+
+- non-UDG treated SS library data : trans 5 bp both ends
+
+```bash
+python ./MaskDamageReads_SSMode.py -i input.bam -t 5 -m SS -o output.bam
+```
+
+- UDG treated SS library data : trans 1 bp 5' end and 2 bp 3' end
+
+```bash
+python ./MaskDamageReads_SSMode.py -i input.bam -t 1,2 -m SS -o output.bam
+```
+
