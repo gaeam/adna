@@ -34,10 +34,10 @@ do
     echo "--- Processing Sample: ${sample_id} (Run: ${run_id}) ---"
     
     # 3. 定义循环内的文件路径变量
-    INPUT_BAM="./${sample_id}/${run_id}.ARS1.2.mapping.sorted.MQ30.bam"
-    RG_BAM="./${sample_id}/${run_id}.ARS1.2.mapping.sorted.MQ30.RG.bam"
-    UNIQUE_BAM="./${sample_id}/${run_id}.ARS1.2.mapping.sorted.MQ30.RG.uniq.bam"
-    METRICS_FILE="./${sample_id}/${run_id}.ARS1.2.marked.dup.metrics.txt"
+    INPUT_BAM="./${sample_id}/${run_id}.ARS1.mapping.sorted.L30MQ30.bam"
+    RG_BAM="./${sample_id}/${run_id}.ARS1.mapping.sorted.L30MQ30.RG.bam"
+    UNIQUE_BAM="./${sample_id}/${run_id}.ARS1.mapping.sorted.L30MQ30.RG.uniq.bam"
+    METRICS_FILE="./${sample_id}/${run_id}.ARS1.marked.dup.metrics.txt"
 
     # 4. 健壮性检查：确保输入文件存在
     if [ ! -f "$INPUT_BAM" ]; then
