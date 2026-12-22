@@ -6,7 +6,7 @@
 
 `cutadapt` (单端数据) + `adapterremoval` (双端数据) 
 
-**cutadapt + adapterremoval (古 DNA 使用)**
+**cutadapt + adapterremoval (古 DNA)**
 
 - 单端测序数据 (cutadapt)：`trim2bam_se.sh`
 
@@ -32,7 +32,7 @@ zcat *.collapsed.truncated.gz *.collapsed.gz | gzip > *.collapsed.all.gz
 
 ### 2. 比对到参考基因组 + 排序 + MQ30 过滤（只保留 mapping quality >= 30 的 reads）
 
-> 在 adapterremoval 那一步已经完成了 length >= 30 bp 的 reads 的过滤
+> 在 cutadapt 和 adapterremoval 那一步已经完成了 length >= 30 bp 的 reads 的过滤
 
 - 经 UDG 处理的古代数据及现代数据：`align_filter_UDG.sh`
 
