@@ -1,8 +1,6 @@
 # 山羊项目数据处理记录
 
-## pipeline
-
-### 1. 去接头 + 转换为未比对 bam 文件
+## 1. 去接头 + 转换为未比对 bam 文件
 
 `cutadapt` (单端数据) + `adapterremoval` (双端数据) 
 
@@ -30,7 +28,7 @@ zcat *.collapsed.truncated.gz *.collapsed.gz | gzip > *.collapsed.all.gz
 
 - 双端测序数据：`trim2bam.pe.fastp.sh`
 
-### 2. 比对到参考基因组 + 排序 + MQ30 过滤（只保留 mapping quality >= 30 的 reads）
+## 2. 比对到参考基因组 + 排序 + MQ30 过滤（只保留 mapping quality >= 30 的 reads）
 
 > 在 cutadapt 和 adapterremoval 那一步已经完成了 length >= 30 bp 的 reads 的过滤
 
@@ -52,13 +50,13 @@ samtools view -f 2 your.bam
 
 经过 properly paired 过滤后的 mapped bam 可以当作单端数据来处理
 
-### 3. 添加 Read Group + 去重
+## 3. 添加 Read Group + 去重
 
 同上，在这一步也需要区分 collapsed 和 paired：`addRG_rmdup.sh`
 
-### 4. 合并 bam 文件 + 再次去重
+## 4. 合并 bam 文件 + 再次去重
 
-## 问题记录
+# 问题记录
 
 **(1) mpileup 结果文件格式问题**
 
@@ -87,7 +85,7 @@ pileupCaller: SeqFormatException "Error while parsing: string. Error occurred wh
 
 fastp 不能用于处理古代数据，可能导致 SNP calling 到的 SNP 数很少
 
-### 5. 使用实验室脚本 mask
+## 5. 使用实验室脚本 mask
 
 脚本位置：`/mnt/data3/fan_bai/MaskDamageReads/MaskDamageReads_SSMode.py`
 
