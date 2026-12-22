@@ -4,7 +4,7 @@
 
 ### 1. 去接头 + 转换为未比对 bam 文件
 
-这一步有两种软件组合可以选择：`cutadapt` (单端数据) + `adapterremoval` (双端数据) 和 `fastp` 
+`cutadapt` (单端数据) + `adapterremoval` (双端数据) 
 
 **cutadapt + adapterremoval (古 DNA 使用)**
 
@@ -26,11 +26,13 @@ zcat *.collapsed.truncated.gz *.collapsed.gz | gzip > *.collapsed.all.gz
 
 对于 `collapsed.truncated.gz` 和 `collapsed.gz`，把它们合并在一起、当作单端测序数据使用 `fastq2bam` 程序；对于 `pair1.truncated.gz`和 `pair2.truncated.gz`，当作双端测序数据使用 `fastq2bam` 程序
 
-**fastp (古 DNA 及现代数据均可)**
+**fastp (现代数据)**
 
 - 双端测序数据：`trim2bam.pe.fastp.sh`
 
-### 2. 比对到参考基因组 + 排序 + L30MQ30 过滤（只保留 length >= 30 bp & mapping quality >= 30 的 reads）
+### 2. 比对到参考基因组 + 排序 + MQ30 过滤（只保留 mapping quality >= 30 的 reads）
+
+> 在 adapterremoval 那一步已经完成了 length >= 30 bp 的 reads 的过滤
 
 - 经 UDG 处理的古代数据及现代数据：`align_filter_UDG.sh`
 
@@ -47,6 +49,8 @@ samtools view -f 2 your.bam
 ```
 
 > 比对后的 bam 里，双端 reads 中可能出现：（1）两条都比对上了，且方向正确，即 properly paired (flag 包含 2)；（2）只有一条比对上了，不是 properly paired；（3）两条都没比对上，也不是 properly paired
+
+经过 properly paired 过滤后的 mapped bam 可以当作单端数据来处理
 
 ### 3. 添加 Read Group + 去重
 
@@ -78,6 +82,10 @@ pileupCaller: SeqFormatException "Error while parsing: string. Error occurred wh
 ```
 
 但你的文件有 8列（多了 FF 和 89,89 这两列），这很可能是因为用了多个样本或者 samtools mpileup 加了额外参数（比如 -a 或输出了 mapping quality）
+
+**(2) fastp 处理古代数据问题**
+
+fastp 不能用于处理古代数据，可能导致 SNP calling 到的 SNP 数很少
 
 ### 5. 使用实验室脚本 mask
 
